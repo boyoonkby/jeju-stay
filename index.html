@@ -40,7 +40,7 @@ svg text{font:600 13px "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-se
 <h1>제주 숙소 후보 지도</h1>
 <p>2027년 2월 20일(토)~22일(월), 2박 4명</p>
 <a class="nv" href="https://naver.me/5dhr1Mle" target="_blank" rel="noopener">네이버지도 리스트 열기</a>
-<svg id="m0" role="img" aria-label="제주 전체 지도에 숙소 후보 6곳과 공항, 성판악 등 갈 곳을 표시"></svg>
+<svg id="m0" role="img" aria-label="제주 전체 지도에 숙소 후보 8곳과 공항, 성판악 등 갈 곳을 표시"></svg>
 <div class="key"><span><i style="background:var(--tan)"></i>숙소 후보</span><span><i style="background:var(--red)"></i>갈 곳</span></div>
 </div></header>
 
@@ -58,16 +58,18 @@ const S=[
 {id:'bi',n:'제주비 본채',a:'남원 위미리',ll:[33.27326,126.65599],p:'37만',r:'2 / 1<small>다락 있음</small>',j:'없음',b:'없음',c:'가능',m:'4인 가능<small>미리 요청</small>',l:[['네이버지도','https://naver.me/GWeQInqj'],['후기','https://blog.naver.com/sweetfever/224312603746'],['참고','https://m.blog.naver.com/alleys_jeju/221082319596']]},
 {id:'sae',n:'내동이 새왓댁',a:'남원 신례로, 2호점',ll:[33.29423,126.62637],p:'38만',r:'2 / 2',j:'실내 자쿠지<small>요금 확인 필요</small>',b:'3만',c:'가능',m:'없음',l:[['에어비앤비','https://www.airbnb.co.kr/rooms/53041405'+Q],['네이버지도','https://naver.me/FFGMA5sR']]},
 {id:'tan',n:'탠저린드림',a:'안덕 덕수리',ll:[33.26263,126.30122],p:'39만',r:'2 / 2<small>퀸 1 + 싱글 2, 복층</small>',j:'야외 자쿠지',b:'2만',c:'가능',m:'없음',l:[['에어비앤비','http://airbnb.co.kr/h/tangerinedreamjeju'],['네이버지도',N+'%EC%A0%9C%EC%A3%BC%20%ED%83%A0%EC%A0%80%EB%A6%B0%EB%93%9C%EB%A6%BC']]},
-{id:'sadam',n:'사담',a:'안덕 화순리',ll:[33.24471,126.33841],p:'46만',r:'2 / 2',j:'자쿠지 + 사우나',b:'없음',c:'가능',m:'없음',l:[['에어비앤비','https://www.airbnb.co.kr/rooms/1551376209395459201'+Q],['네이버지도',N+'%EC%A0%9C%EC%A3%BC%20%EC%82%AC%EB%8B%B4%20%ED%99%94%EC%88%9C%EB%A1%9C87%EB%B2%88%EA%B8%B8']]}];
+{id:'sadam',n:'사담',a:'안덕 화순리',ll:[33.24471,126.33841],p:'46만',r:'2 / 2',j:'자쿠지 + 사우나',b:'없음',c:'가능',m:'없음',l:[['에어비앤비','https://www.airbnb.co.kr/rooms/1551376209395459201'+Q],['네이버지도',N+'%EC%A0%9C%EC%A3%BC%20%EC%82%AC%EB%8B%B4%20%ED%99%94%EC%88%9C%EB%A1%9C87%EB%B2%88%EA%B8%B8']]},
+{id:'camel',n:'카멜베이지',a:'안덕 대평리',ll:[33.24192,126.36941],p:'52만',r:'2 / 2<small>퀸 2, 2층 주택</small>',j:'야외 자쿠지<small>요금 확인 필요</small>',b:'가능<small>요금 확인 필요</small>',c:'가능',m:U,l:[['에어비앤비','https://www.airbnb.co.kr/rooms/43386277'+Q],['네이버지도','https://naver.me/GWeyoYqg']]},
+{id:'star',n:'STAR',a:'한경, 영어도시 옆',ll:[33.29836,126.24381],p:'58만',r:'2 / 2<small>퀸 2</small>',j:'야외 자쿠지<small>무료</small>',b:'없음',c:'가능<small>고기·생선 조리 제한</small>',m:U,l:[['에어비앤비','https://www.airbnb.co.kr/rooms/38491357'+Q]]}];
 const P=[
 {n:'제주공항',ll:[33.50708,126.49343]},{n:'한라산 성판악 입구',h:'성판악',ll:[33.38493,126.61919]},{n:'위미 동백군락',h:'동백군락',ll:[33.27298,126.67479]},{n:'카멜리아힐',ll:[33.28981,126.3683]},{n:'산방산',ll:[33.24107,126.31345]},{n:'용머리해안',ll:[33.23162,126.31483]}];
 const $=i=>document.getElementById(i),kx=92.95,ky=110.9;
 // 라벨 위치: [가로 px, 세로 px, 정렬]. 앞은 넓은 화면, 뒤는 휴대폰
 const A={제주공항:[[0,23,'middle'],[0,23,'middle']],'한라산 성판악 입구':[[12,5,'start'],[11,5,'start']],'위미 동백군락':[[12,5,'start'],[11,3,'start']],카멜리아힐:[[12,5,'start'],[10,6,'start']],산방산:[[-12,3,'end'],[-34,26,'end']],용머리해안:[[-6,24,'middle'],[-8,42,'middle']],
-미니메리:[[12,7,'start'],[30,20,'start']],'티니 101호':[[12,5,'start'],[-10,3,'end']],'제주비 본채':[[-10,24,'middle'],[10,32,'middle']],'내동이 새왓댁':[[-12,5,'end'],[14,-13,'middle']],탠저린드림:[[-12,3,'end'],[-24,-12,'middle']],사담:[[0,-13,'middle'],[30,38,'middle']]};
+미니메리:[[12,13,'start'],[30,20,'start']],'티니 101호':[[12,5,'start'],[0,-10,'middle']],'제주비 본채':[[-10,24,'middle'],[10,32,'middle']],'내동이 새왓댁':[[-12,5,'end'],[14,-13,'middle']],탠저린드림:[[-12,3,'end'],[-9,5,'end']],사담:[[0,-13,'middle'],[30,38,'middle']],STAR:[[-12,5,'end'],[-9,5,'end']],카멜베이지:[[12,-3,'start'],[10,0,'start']]};
 function draw(){
  const e=$('m0'),W=e.clientWidth;if(!W)return;
- const s=W<600,x0=126.13,x1=126.97,y1=33.59,y0=s?33.12:33.16,k=W/((x1-x0)*kx),H=Math.round((y1-y0)*ky*k);
+ const s=W<600,x0=s?126.09:126.13,x1=126.97,y1=33.59,y0=s?33.12:33.16,k=W/((x1-x0)*kx),H=Math.round((y1-y0)*ky*k);
  const X=o=>(o-x0)*kx*k,Y=a=>(y1-a)*ky*k,f=n=>n.toFixed(1);
  e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
  const lab=(x,y,t,a)=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" fill="#13242b" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
